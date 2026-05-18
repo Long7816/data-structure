@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-TW"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&amp;family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#9a442a",
+                    "tertiary-container": "#686864",
+                    "inverse-on-surface": "#f3f0f0",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "on-secondary-fixed-variant": "#524436",
+                    "secondary-fixed": "#f4dfcb",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#dcd9d9",
+                    "secondary-fixed-dim": "#d7c3b0",
+                    "surface-container": "#f0eded",
+                    "primary-container": "#a64d32",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "tertiary-fixed-dim": "#c8c6c2",
+                    "surface-container-high": "#eae7e7",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#303030",
+                    "surface-container-low": "#f6f3f2",
+                    "surface-container-highest": "#e4e2e1",
+                    "inverse-primary": "#ffb59f",
+                    "on-background": "#1b1c1c",
+                    "on-surface-variant": "#55423d",
+                    "primary-fixed-dim": "#ffb59f",
+                    "tertiary-fixed": "#e4e2dd",
+                    "on-secondary-fixed": "#241a0e",
+                    "outline": "#88726c",
+                    "on-secondary-container": "#716252",
+                    "primary-fixed": "#ffdbd1",
+                    "outline-variant": "#dcc1ba",
+                    "secondary": "#6b5c4c",
+                    "tertiary": "#50504d",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#7c2e15",
+                    "primary": "#87361d",
+                    "on-tertiary-container": "#e9e7e3",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "background": "#fcf9f8",
+                    "on-surface": "#1b1c1c",
+                    "secondary-container": "#f4dfcb",
+                    "surface-variant": "#e4e2e1",
+                    "on-primary-container": "#ffe0d8",
+                    "on-primary-fixed": "#3a0a00",
+                    "surface": "#fcf9f8",
+                    "surface-bright": "#fcf9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "16px",
+                    "stack-lg": "80px",
+                    "container-max": "1200px",
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "stack-md": "32px",
+                    "gutter": "24px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Noto Serif TC"],
+                    "caption": ["Manrope"],
+                    "headline-xl-mobile": ["Noto Serif TC"],
+                    "body-md": ["Manrope"],
+                    "headline-lg": ["Noto Serif TC"],
+                    "body-lg": ["Manrope"],
+                    "headline-md": ["Noto Serif TC"],
+                    "label-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "headline-xl-mobile": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.8", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            transition: transform 0.5s ease;
+        }
+        .glass-card {
+            background: rgba(244, 223, 203, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(107, 92, 76, 0.1);
+            transition: all 0.3s ease;
+        }
+        .dark .glass-card {
+            background: rgba(24, 24, 27, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        body {
+            scroll-behavior: smooth;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background dark:bg-zinc-950 text-on-surface dark:text-zinc-100 font-body-md selection:bg-primary-fixed-dim dark:selection:bg-zinc-800 selection:text-on-primary-fixed dark:selection:text-zinc-100 transition-colors duration-500">
+<!-- Navbar: Shared Component TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-zinc-900/80 backdrop-blur-md border-b border-secondary/20 dark:border-white/10 shadow-sm transition-all duration-300">
+<nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-primary dark:text-zinc-100 font-bold tracking-tight transition-colors duration-300">作品集</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex gap-stack-md">
+<a class="text-primary dark:text-zinc-100 border-b-2 border-primary dark:border-zinc-100 font-label-md text-label-md transition-colors duration-300" href="#">首頁</a>
+<a class="text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-zinc-100 font-label-md text-label-md transition-colors duration-300" href="#projects">作品</a>
+<a class="text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-zinc-100 font-label-md text-label-md transition-colors duration-300" href="#about">關於</a>
+<a class="text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-zinc-100 font-label-md text-label-md transition-colors duration-300" href="#contact">聯絡</a>
+</div>
+<!-- Mobile Controls -->
+<div class="flex items-center gap-stack-sm">
+<button id="theme-toggle" class="material-symbols-outlined text-primary dark:text-zinc-300 p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">light_mode</button>
+<button class="md:hidden material-symbols-outlined text-primary dark:text-zinc-300 p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors">menu</button>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[751px] flex flex-col items-center justify-center text-center px-margin-mobile overflow-hidden">
+<div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(135,54,29,0.05),transparent_70%)] dark:bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.03),transparent_70%)] transition-colors duration-500"></div>
+<h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface dark:text-white mb-stack-sm max-w-2xl transition-colors duration-300 opacity-0 transform translate-y-4 animate-[fadeInUp_0.8s_ease-out_forwards]">
+                設計與美學的交匯
+            </h1>
+<p class="font-body-lg text-body-lg text-secondary dark:text-zinc-400 max-w-xl mb-stack-lg leading-relaxed transition-colors duration-300 opacity-0 transform translate-y-4 animate-[fadeInUp_0.8s_ease-out_forwards]" style="animation-delay: 200ms;">
+                擁有資訊與財金雙重邏輯底蘊。致力於在理性數據與感性美學之間尋求完美的平衡點，為品牌打造具備深度與靈魂的數位體驗。
+            </p>
+<a class="bg-primary dark:bg-white text-on-primary dark:text-zinc-950 px-8 py-4 rounded-full font-label-md text-label-md flex items-center gap-2 hover:translate-y-[-2px] transition-all duration-300 shadow-lg shadow-primary/10 dark:shadow-white/10 dark:hover:bg-zinc-200 opacity-0 transform translate-y-4 animate-[fadeInUp_0.8s_ease-out_forwards] group" style="animation-delay: 400ms;" href="#projects">
+                查看作品
+                <span class="material-symbols-outlined text-[18px] transition-transform duration-300 group-hover:translate-y-1">arrow_downward</span>
+</a>
+</section>
+<!-- About Section -->
+<section class="py-stack-lg px-margin-mobile max-w-container-max mx-auto" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 relative aspect-square rounded-2xl overflow-hidden shadow-2xl shadow-primary/5 dark:shadow-none dark:border dark:border-white/10 transition-all duration-500">
+<img alt="Designer Portrait" class="w-full h-full object-cover" data-alt="A sophisticated professional portrait of a senior designer in a modern minimalist studio. The lighting is soft and natural, emphasizing warm earth tones and a calm, authoritative atmosphere. The background is slightly blurred, showing a clean architectural space with subtle glass textures and a neutral color palette of cream and sand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALh8GxkN76wllcHqLHE3mGBdAWI8mrm698VaVQe7gjUnZMYP3QFLsrSVk3va9x5-LCuiP10ANUtRYWro9aTyjXy2i1LBj17mIXrQ-_yFRv5t1d1QmTbjGichPA6_12pGiGMNZCq8FnzW0v4usjM-LVUeOTJ2XdAQnPGg0CQNpJQjqM0vxryWttZj8znMmM_7Uxg-aepLgiCLCFMoWS6XOcIGdfmdBtJAsy6QgHawUKYIAclbjqvlZUmXeQopSTQxoImbdcndpcgH8s"/>
+<div class="absolute inset-0 bg-black/0 dark:bg-black/10 transition-colors duration-500 pointer-events-none"></div>
+</div>
+<div class="md:col-span-7 md:pl-stack-lg space-y-stack-md">
+<div class="inline-block bg-secondary-container dark:bg-zinc-800 text-on-secondary-container dark:text-zinc-200 px-4 py-1 rounded-full text-label-md font-label-md transition-colors duration-300">
+                        ABOUT ME
+                    </div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface dark:text-white transition-colors duration-300">
+                        以極簡致敬細節，<br/>用感官觸動靈魂。
+                    </h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-zinc-400 leading-relaxed transition-colors duration-300">
+                        在我的設計哲學中，空間不僅是留白，更是呼吸的頻率。我專注於將複雜的邏輯轉化為直覺的介面，透過細膩的微互動與沈穩的色彩配置，提升用戶與數位產品之間的情感連結。
+                    </p>
+<div class="grid grid-cols-2 gap-stack-md pt-stack-sm">
+<div>
+<div class="text-primary dark:text-white font-bold text-headline-md font-headline-md transition-colors duration-300">8+</div>
+<div class="text-secondary dark:text-zinc-500 font-label-md text-label-md transition-colors duration-300">設計經驗</div>
+</div>
+<div>
+<div class="text-primary dark:text-white font-bold text-headline-md font-headline-md transition-colors duration-300">50+</div>
+<div class="text-secondary dark:text-zinc-500 font-label-md text-label-md transition-colors duration-300">完成項目</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section: Vertical Card Grid with BST Search -->
+<section class="py-stack-lg bg-surface-container-low dark:bg-zinc-900/50 transition-colors duration-500" id="projects">
+<div class="px-margin-mobile max-w-container-max mx-auto">
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-white mb-2 transition-colors duration-300">精選作品</h2>
+<div class="w-12 h-1 bg-primary dark:bg-zinc-700 mx-auto rounded-full transition-colors duration-300"></div>
+</div>
+
+<!-- 動態搜尋輸入框 -->
+<div class="max-w-md mx-auto mb-stack-lg relative group">
+    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+        <span class="material-symbols-outlined text-secondary dark:text-zinc-500 transition-colors">search</span>
+    </div>
+    <input type="text" id="project-search-input" placeholder="透過 BST 搜尋作品 (O(log n))..." class="w-full pl-12 pr-10 py-4 bg-surface dark:bg-zinc-800/80 border border-outline-variant dark:border-zinc-700 rounded-full text-body-md text-on-surface dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-primary/50 dark:focus:ring-white/20 shadow-sm glass-card transition-all duration-300 placeholder:text-secondary/70 dark:placeholder:text-zinc-500">
+    <button id="clear-search-btn" class="absolute inset-y-0 right-0 pr-4 flex items-center opacity-0 pointer-events-none transition-opacity duration-300 cursor-pointer">
+        <span class="material-symbols-outlined text-secondary dark:text-zinc-500 hover:text-primary dark:hover:text-zinc-300">close</span>
+    </button>
+</div>
+
+<!-- 無結果狀態 -->
+<div id="no-results-state" class="hidden flex-col items-center justify-center py-stack-md text-center">
+    <span class="material-symbols-outlined text-[48px] text-secondary/50 dark:text-zinc-600 mb-4">search_off</span>
+    <h3 class="font-headline-md text-on-surface dark:text-zinc-300">找不到符合條件的作品</h3>
+    <p class="font-body-md text-secondary dark:text-zinc-500 mt-2">嘗試使用其他關鍵字搜尋，或清空搜尋框。</p>
+</div>
+
+<!-- 動態渲染容器 -->
+<div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+    <!-- Cards will be injected here via JS -->
+</div>
+</div>
+</section>
+<!-- CTA Section: Earth & Ethereal Two-Column Layout -->
+<section class="py-stack-lg px-margin-mobile bg-surface-container-low dark:bg-zinc-900/50 transition-colors duration-500 relative overflow-hidden" id="contact">
+    <!-- Subtle Gradient background enhancement -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent dark:from-white/5 pointer-events-none transition-colors duration-500"></div>
+    
+    <div class="max-w-container-max mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-stack-lg md:gap-gutter items-start">
+            
+            <!-- Left Column: Manifesto & Status -->
+            <div class="md:col-span-5 space-y-stack-md text-left">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface dark:bg-zinc-800 border border-outline-variant/50 dark:border-zinc-700 shadow-sm transition-colors duration-300">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-caption font-label-md text-on-surface-variant dark:text-zinc-300 transition-colors duration-300">目前開放 2026-2027 實習與專案合作</span>
+                </div>
+                
+                <h2 class="font-headline-lg text-headline-lg text-on-surface dark:text-white transition-colors duration-300">
+                    準備好開始下一個旅程了嗎？
+                </h2>
+                
+                <p class="font-body-md text-body-md text-secondary dark:text-zinc-400 transition-colors duration-300 leading-relaxed">
+                    無論是一個全新的產品想法，或是現有品牌的優化升級，我都樂於聽取您的需求，並以專業的設計思維為您提供解決方案。
+                </p>
+                
+                <div class="pt-stack-sm">
+                    <a href="resume.pdf" download class="inline-flex items-center justify-center border border-outline dark:border-zinc-700 text-on-surface dark:text-zinc-300 px-8 py-4 rounded-full font-label-md text-label-md hover:bg-secondary-container dark:hover:bg-zinc-800 transition-colors duration-300 group">
+                        下載履歷 (PDF)
+                        <span class="material-symbols-outlined text-[18px] ml-2 group-hover:translate-y-1 transition-transform">download</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: Glassmorphism Form -->
+            <div class="md:col-span-7 md:pl-stack-md">
+                <div class="glass-card rounded-2xl p-stack-md md:p-stack-lg relative overflow-hidden transition-colors duration-500">
+                    <!-- Success Message Overlay -->
+                    <div id="contact-success-msg" class="absolute inset-0 bg-surface/95 dark:bg-zinc-900/95 backdrop-blur-md flex-col items-center justify-center text-center p-6 z-20 hidden opacity-0 transition-all duration-500">
+                        <span class="material-symbols-outlined text-primary dark:text-zinc-300 text-[48px] mb-4 transition-colors duration-300">check_circle</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface dark:text-white mb-2 transition-colors duration-300">訊息已成功送出！</h3>
+                        <p class="text-secondary dark:text-zinc-400 font-body-md transition-colors duration-300">我會盡快與您聯繫。</p>
+                    </div>
+
+                    <form id="contact-form" class="space-y-6 flex flex-col relative z-10">
+                        <!-- Input: Name -->
+                        <div class="relative group">
+                            <input type="text" id="name" required placeholder="您的姓名" class="w-full bg-transparent border-0 border-b border-secondary/30 dark:border-zinc-700 text-on-surface dark:text-zinc-100 font-body-md px-0 py-3 focus:ring-0 focus:border-primary dark:focus:border-zinc-300 transition-colors duration-300 placeholder:text-secondary/50 dark:placeholder:text-zinc-600">
+                        </div>
+                        
+                        <!-- Input: Email -->
+                        <div class="relative group">
+                            <input type="email" id="email" required placeholder="電子郵件" class="w-full bg-transparent border-0 border-b border-secondary/30 dark:border-zinc-700 text-on-surface dark:text-zinc-100 font-body-md px-0 py-3 focus:ring-0 focus:border-primary dark:focus:border-zinc-300 transition-colors duration-300 placeholder:text-secondary/50 dark:placeholder:text-zinc-600">
+                        </div>
+                        
+                        <!-- Input: Message -->
+                        <div class="relative group">
+                            <textarea id="message" required rows="4" placeholder="請簡述您的需求或合作內容..." class="w-full bg-transparent border-0 border-b border-secondary/30 dark:border-zinc-700 text-on-surface dark:text-zinc-100 font-body-md px-0 py-3 focus:ring-0 focus:border-primary dark:focus:border-zinc-300 transition-colors duration-300 placeholder:text-secondary/50 dark:placeholder:text-zinc-600 resize-none"></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-4 flex justify-end">
+                            <button type="submit" id="contact-submit-btn" class="bg-primary dark:bg-white text-on-primary dark:text-zinc-950 px-8 py-4 rounded-full font-label-md text-label-md hover:opacity-90 dark:hover:bg-zinc-200 transition-all duration-300 flex items-center gap-2">
+                                <span>聯絡我</span>
+                                <span class="material-symbols-outlined text-[18px]">send</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+</main>
+<!-- Footer: Shared Component Footer -->
+<footer class="bg-surface-container-lowest dark:bg-zinc-950 border-t border-outline-variant dark:border-white/10 transition-colors duration-500">
+<div class="flex flex-col md:flex-row justify-between items-center py-stack-md px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto gap-stack-md">
+<div class="font-headline-md text-headline-md text-primary dark:text-white font-bold transition-colors duration-300">Designer Portfolio.</div>
+<div class="flex gap-stack-md">
+<a class="text-secondary dark:text-zinc-400 hover:text-primary dark:hover:text-white transition-colors duration-300 font-body-md text-body-md" href="#">Instagram</a>
+<a class="text-secondary dark:text-zinc-400 hover:text-primary dark:hover:text-white transition-colors duration-300 font-body-md text-body-md" href="#">Behance</a>
+<a class="text-secondary dark:text-zinc-400 hover:text-primary dark:hover:text-white transition-colors duration-300 font-body-md text-body-md" href="#">LinkedIn</a>
+</div>
+<p class="text-secondary dark:text-zinc-500 font-body-md text-body-md text-center md:text-right transition-colors duration-300">
+                © 2024 Designer Portfolio. 保留所有權利。
+            </p>
+</div>
+</footer>
+<!-- Bottom Nav for Mobile: Responsive Pivot -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface/80 dark:bg-zinc-900/90 backdrop-blur-lg border-t border-secondary/10 dark:border-white/10 flex justify-around items-center py-stack-sm z-50 transition-colors duration-500">
+<a class="flex flex-col items-center gap-1 bg-secondary-container dark:bg-zinc-800 text-on-secondary-container dark:text-white rounded-full px-4 py-1 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-caption">首頁</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant dark:text-zinc-400 dark:hover:text-white transition-colors duration-300" href="#projects">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-md text-caption">作品</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant dark:text-zinc-400 dark:hover:text-white transition-colors duration-300" href="#about">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-caption">關於</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant dark:text-zinc-400 dark:hover:text-white transition-colors duration-300" href="#contact">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-label-md text-caption">聯絡</span>
+</a>
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- 1. 佈景主題切換邏輯 ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlElement.classList.add('dark');
+            htmlElement.classList.remove('light');
+            if(themeToggleBtn) themeToggleBtn.textContent = 'dark_mode';
+        }
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                htmlElement.classList.toggle('dark');
+                htmlElement.classList.toggle('light');
+                if (htmlElement.classList.contains('dark')) {
+                    themeToggleBtn.textContent = 'dark_mode';
+                    themeToggleBtn.style.transform = 'rotate(360deg)';
+                } else {
+                    themeToggleBtn.textContent = 'light_mode';
+                    themeToggleBtn.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+
+        // --- 2. 作品資料與 BST 倒排索引邏輯 ---
+        const projectsData = [
+            {
+                id: 1,
+                category: "UI/UX Design",
+                title: "靜謐空間：奢華傢俱品牌官網",
+                description: "為高端家居品牌打造的沉浸式購物體驗，強調觸覺感知與視覺呼吸感的結合。",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDWCcE5y-bE7LQidkbERhGAYGFqjnWgpGfP8TLDmzsy_p45QIkuPQJOVKnQQny23mhbBXr1M9Y6bahsuDEId1c1fHdvODbOxRl2Tyb_xNfvA3ersy1WTv54etyie_m3STtNrDx54PgSubFtffE8iQiklXEM-A1bzSYbu8U96Nq53bzixvPYtrd-AS8Cr9vDn38ymIufpGkVrLq9BgR8sngJoEAs82R_Xg_RAY_yESh_jJEfeeyN2silLOMNZu2gRZqV1TSylY_bSTg4"
+            },
+            {
+                id: 2,
+                category: "Brand Identity",
+                title: "築跡：建築事務所視覺重塑",
+                description: "將建築的幾何美學轉化為品牌識別，建立跨載具的一致性數位語彙。",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBrJ7BHnAg-Spr7FUOHjR13rj3jAC0Ys3jV8NiUIPT_UOYDivr8nWpv0EFvXJwjjf2-XGiYzyTcf6DsGN6XaorsHlF1SOc0wD2NIOqEtKL9BpyMRLZmqNsXIpNXXr171l4ycG87DaDx8CDGrYzHsNOtwHffk4A-wFH776v1VuCa4eN5B-7GHOeV-EGYexz0UelTuzCUnAEXAerTZ1JwM6uXgJBp_oRDTIS2-t-SgyT_nmwk5R4jxfXAOPW9DEQqDYv953MdUHjUC40R"
+            },
+            {
+                id: 3,
+                category: "Fintech UI",
+                title: "智匯：個人資產管理系統",
+                description: "透過資料視覺化簡化投資決策過程，將複雜數據以優雅的圖表呈現在用戶面前。",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDbGF0ID9EE1CYqlQFmp21W196gnkrJd_yM_pF5_lNuvhABDc3Kssl6IVuu9aSVyNnnLCD645SbDB8U5zSPRqc5_YmkdRS_xxjImpo6Pmf6yTUagVVDnPQ8KxbgZ7k_IFK_0yFijFsDcq61tvW5fLzlJXqs4pNsPtQJTL-Vev-RKQ3MQFKKo2A9ynhnaQYaeXnsvSEyO1M7DQmfWavGfT_p6lqubqivyAXMlJXsAfTrY62NHj2rRScsfvMqtzCSLKyoOG8gZox62Ge5"
+            },
+            {
+                id: 4,
+                category: "Visual Design",
+                title: "流動藝術：數位畫展體驗",
+                description: "實驗性的互動網頁設計，探索藝術與數位載體之間的新型態邊界。",
+                image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAXfFxB3tasGyUNrz40G7aTkBTVbqN8CRyWvhSBz7hWy_BB9bxu58e19qZ6JSEQsMwlR62Wfad3cQ5yaPr2BxE5NHX_boVsI5QSGboZbmqATK3-_SzYKOSiRBsJy5CepV6aOHvTtvzjLxY9sQHQHBsvcX0IMgPCvAOVPhMhaSIGMhJHfY8JJxmnl3dWnnHrGSSORoPXco5-i4NUcUQS-GV7mwBqaNUHrJDug63vX3IMKhb3AHbwpwPUhkF19QPPh8S8CLByiLLp84N3"
+            }
+        ];
+
+        class TreeNode {
+            constructor(keyword) {
+                this.keyword = keyword;
+                this.projectIds = new Set();
+                this.left = null;
+                this.right = null;
+            }
+        }
+
+        class BinarySearchTree {
+            constructor() {
+                this.root = null;
+            }
+
+            // O(log n) Insertion
+            insert(keyword, projectId) {
+                if (!keyword) return;
+                const key = keyword.toLowerCase();
+                if (!this.root) {
+                    this.root = new TreeNode(key);
+                    this.root.projectIds.add(projectId);
+                    return;
+                }
+                let current = this.root;
+                while (true) {
+                    if (key === current.keyword) {
+                        current.projectIds.add(projectId);
+                        return;
+                    }
+                    if (key < current.keyword) {
+                        if (!current.left) {
+                            current.left = new TreeNode(key);
+                            current.left.projectIds.add(projectId);
+                            return;
+                        }
+                        current = current.left;
+                    } else {
+                        if (!current.right) {
+                            current.right = new TreeNode(key);
+                            current.right.projectIds.add(projectId);
+                            return;
+                        }
+                        current = current.right;
+                    }
+                }
+            }
+
+            // O(log n + k) Prefix Search
+            search(prefix) {
+                const results = new Set();
+                if (!prefix) return results;
+                const lowerPrefix = prefix.toLowerCase();
+                let ops = 0; // Performance tracking
+
+                const traverse = (node) => {
+                    if (!node) return;
+                    ops++;
+                    if (node.keyword.startsWith(lowerPrefix)) {
+                        node.projectIds.forEach(id => results.add(id));
+                        traverse(node.left);
+                        traverse(node.right);
+                    } else if (lowerPrefix < node.keyword) {
+                        traverse(node.left);
+                    } else {
+                        traverse(node.right);
+                    }
+                };
+                
+                traverse(this.root);
+                console.log(`[BST Search] 關鍵字: "${prefix}" | 檢索次數: ${ops} | 結果: ${results.size} 筆`);
+                return Array.from(results);
+            }
+        }
+
+        const bst = new BinarySearchTree();
+
+        // 建立 Suffix Array 倒排索引以支援 O(log n) 子字串搜尋
+        console.log("[BST] 開始建置二元搜尋樹索引...");
+        projectsData.forEach(project => {
+            const texts = [project.title, project.category, project.description];
+            texts.forEach(text => {
+                if (!text) return;
+                const str = text.toLowerCase();
+                for (let i = 0; i < str.length; i++) {
+                    bst.insert(str.substring(i), project.id);
+                }
+            });
+        });
+        console.log("[BST] 倒排索引建置完成！");
+
+        // --- 3. 動態渲染與事件綁定 ---
+        const container = document.getElementById('projects-container');
+        const searchInput = document.getElementById('project-search-input');
+        const clearBtn = document.getElementById('clear-search-btn');
+        const noResultsState = document.getElementById('no-results-state');
+
+        const renderProjects = (projects) => {
+            container.innerHTML = '';
+            
+            if (projects.length === 0) {
+                container.classList.add('hidden');
+                noResultsState.classList.remove('hidden');
+                noResultsState.classList.add('flex');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            noResultsState.classList.add('hidden');
+            noResultsState.classList.remove('flex');
+
+            projects.forEach((project, index) => {
+                const delay = index * 100; // Staggered animation
+                const cardHtml = `
+                    <div class="glass-card rounded-xl overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 dark:hover:shadow-black/50 opacity-0 transform translate-y-4 animate-[fadeInUp_0.5s_ease_forwards]" style="animation-delay: ${delay}ms">
+                        <div class="aspect-video overflow-hidden relative">
+                            <img alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="${project.image}" />
+                            <div class="absolute inset-0 bg-black/0 dark:bg-black/20 transition-colors duration-500 pointer-events-none"></div>
+                        </div>
+                        <div class="p-stack-md">
+                            <span class="text-label-md font-label-md text-primary dark:text-zinc-400 uppercase tracking-widest transition-colors duration-300">${project.category}</span>
+                            <h3 class="font-headline-md text-headline-md text-on-surface dark:text-white mt-2 transition-colors duration-300">${project.title}</h3>
+                            <p class="text-on-surface-variant dark:text-zinc-400 font-body-md mt-4 transition-colors duration-300">${project.description}</p>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        };
+
+        renderProjects(projectsData);
+
+        searchInput.addEventListener('input', (e) => {
+            const keyword = e.target.value.trim();
+            
+            if (keyword.length > 0) {
+                clearBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                clearBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            if (!keyword) {
+                renderProjects(projectsData);
+                return;
+            }
+
+            const matchedIds = bst.search(keyword);
+            const matchedProjects = projectsData.filter(p => matchedIds.includes(p.id));
+            renderProjects(matchedProjects);
+        });
+
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearBtn.classList.add('opacity-0', 'pointer-events-none');
+            renderProjects(projectsData);
+            searchInput.focus();
+        });
+
+        // --- 4. 聯絡表單互動邏輯 ---
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('contact-submit-btn');
+        const successMsg = document.getElementById('contact-success-msg');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Change button state
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = `<span>傳送中...</span><span class="material-symbols-outlined animate-spin text-[18px]">sync</span>`;
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+                // Simulate network request
+                setTimeout(() => {
+                    // Show success message
+                    successMsg.classList.remove('hidden');
+                    // Trigger reflow for smooth animation
+                    void successMsg.offsetWidth;
+                    successMsg.classList.remove('opacity-0');
+                    successMsg.classList.add('flex');
+                    
+                    // Clear form
+                    contactForm.reset();
+                    
+                    // Reset button and hide message after 3 seconds
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                        
+                        successMsg.classList.add('opacity-0');
+                        setTimeout(() => {
+                            successMsg.classList.add('hidden');
+                            successMsg.classList.remove('flex');
+                        }, 500); // Wait for fade out
+                    }, 3000);
+                }, 1000); // 1s simulation
+            });
+        }
+    });
+</script>
+<style>
+    @keyframes fadeInUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</body></html>
